@@ -1,0 +1,28 @@
+# secrets — Upstox token and API keys live here
+.env
+.env.*
+
+# runtime state and market-data caches (tokens, strategies, parquet history)
+backend/data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / build output (start.ps1 builds frontend/dist on first run)
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# third-party screenshots and video frames used by docs/features.html (Spider Software's own images);
+# kept local because this repository is public
+docs/assets/
