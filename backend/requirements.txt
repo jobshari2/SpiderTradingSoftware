@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn>=0.34
+pandas>=2.2
+numpy>=2.0
+scipy>=1.13
+pyarrow>=15
+requests>=2.32
+truststore>=0.10
+websocket-client>=1.8

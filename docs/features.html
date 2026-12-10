@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spider Software — Top 30 Feature Study &amp; Build Specification</title>
+<style>
+  :root{--bg:#0b0f17;--panel:#121826;--panel2:#182033;--ink:#e6ebf5;--mute:#93a0b8;--line:#253049;--acc:#ff3b5c;--acc2:#29c98f;--blue:#4ea1ff;--amber:#ffb547}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+  a{color:var(--blue)}
+  header{padding:48px 6vw 28px;background:linear-gradient(135deg,#1a0f1d 0%,#0b0f17 55%,#0d1a24 100%);border-bottom:1px solid var(--line)}
+  header h1{margin:0 0 8px;font-size:34px;letter-spacing:.3px}
+  header h1 span{color:var(--acc)}
+  header p{max-width:980px;color:var(--mute);margin:6px 0}
+  .wrap{display:grid;grid-template-columns:270px 1fr;gap:0}
+  nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:18px 14px;border-right:1px solid var(--line);background:#0d1220}
+  nav h4{margin:16px 6px 6px;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:1.2px}
+  nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px}
+  nav a:hover{background:var(--panel2)}
+  nav a b{color:var(--acc);display:inline-block;width:24px}
+  main{padding:26px 4vw 80px;min-width:0}
+  section{margin:0 0 34px}
+  h2{font-size:24px;margin:34px 0 12px;border-left:4px solid var(--acc);padding-left:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+  .feat h3{margin:0 0 4px;font-size:21px}
+  .feat h3 .n{color:var(--acc);margin-right:8px}
+  .tags{margin:6px 0 12px}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin:0 6px 4px 0;background:var(--panel2);border:1px solid var(--line);color:var(--mute)}
+  .tag.cat{color:#fff;background:#3a1a26;border-color:#6b2638}
+  .tag.src{color:#bfe9d6;background:#12291f;border-color:#1f5a40}
+  .gal{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+  .gal figure{margin:0;flex:0 1 300px;background:#0a0e16;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .gal img{display:block;width:100%;height:190px;object-fit:contain;background:#05070c;cursor:zoom-in}
+  .gal figcaption{font-size:11.5px;color:var(--mute);padding:6px 9px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:1100px){.cols{grid-template-columns:1fr}.wrap{grid-template-columns:1fr}nav{display:none}}
+  h5{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--amber)}
+  ul{margin:4px 0 8px 18px;padding:0}
+  li{margin:2px 0}
+  code,.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;background:#0a0e16;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  pre{background:#0a0e16;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;font-size:12.5px;line-height:1.45}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--mute);font-weight:600}
+  .why{background:#10221b;border:1px solid #1d4a37;border-radius:10px;padding:10px 14px;margin:10px 0}
+  .why b{color:var(--acc2)}
+  .impl{background:#0f1a2b;border:1px solid #1f3b63;border-radius:10px;padding:10px 14px;margin:10px 0}
+  .impl b{color:var(--blue)}
+  .prodgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .prod{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .prod .price{color:var(--acc2);font-weight:700}
+  .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .vid{background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}
+  .vid img{width:100%;display:block}
+  .vid div{padding:6px 8px}
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
+  .lb img{max-width:94vw;max-height:92vh;border-radius:8px}
+  .lb.on{display:flex}
+  .note{color:var(--mute);font-size:13px}
+  .pill{display:inline-block;padding:1px 8px;border-radius:12px;font-size:11px;font-weight:600}
+  .p-h{background:#3b1420;color:#ff8fa3}.p-m{background:#3b2e12;color:#ffd27a}
+</style>
+</head>
+<body>
+<header>
+  <h1>Spider Software <span>India</span> — Top 30 Feature Study &amp; Build Specification</h1>
+  <p>Research of <a href="https://www.spidersoftwareindia.com/">spidersoftwareindia.com</a>: every product page (Spider IRIS+, IRIS, CTCL, ACE, ACE PRO, IRIS EOD, Spider Algo), the About-Us feature gallery, the Spider Algo landing page and all <b>50 videos</b> of the <a href="https://www.spidersoftwareindia.com/tutorials/video/">tutorial section</a> (transcripts analysed; frames sampled from 12 of them). Routine features (theme colours, basic line drawing, plain watchlists) were left out on purpose: the 30 below are the ones that give Spider its edge and that are worth rebuilding.</p>
+  <p>Every feature lists what it is, how Spider presents it, why traders use it, and a <b>build specification</b> (inputs, logic, outputs, data source) that the companion portal (<code>frontend/</code> React + TypeScript, <code>backend/</code> Python FastAPI, Upstox data) implements. Click any screenshot to enlarge it.</p>
+  <p class="note">Compiled 10 Dec 2026. Screenshots are © Spider Software Pvt. Ltd., reproduced here only as research reference.</p>
+</header>
+<div class="wrap">
+<nav id="toc">
+  <a href="#sources">Sources studied</a>
+  <a href="#summary">Summary table</a>
+  <h4>A · Scanners &amp; discovery</h4>
+  <a href="#f1"><b>1</b>Delta Dash</a><a href="#f2"><b>2</b>Technical Query</a><a href="#f3"><b>3</b>Market Query</a><a href="#f4"><b>4</b>Tick Query</a><a href="#f5"><b>5</b>Event Selector / Rapid Fire</a><a href="#f6"><b>6</b>Action Replay</a><a href="#f7"><b>7</b>Candlestick Scanner</a><a href="#f8"><b>8</b>Chart &amp; Harmonic Patterns</a><a href="#f9"><b>9</b>Opening Range (ORB)</a><a href="#f10"><b>10</b>Numerical Analysis</a>
+  <h4>B · Charting intelligence</h4>
+  <a href="#f11"><b>11</b>Auto Trendline &amp; S/R</a><a href="#f12"><b>12</b>Supply / Demand Zones</a><a href="#f13"><b>13</b>Price-based Chart Types</a><a href="#f14"><b>14</b>Comparative Charts</a><a href="#f15"><b>15</b>Pivot, CPR &amp; Gann Sq-9</a>
+  <h4>C · Derivatives analytics</h4>
+  <a href="#f16"><b>16</b>OI Build-up Report</a><a href="#f17"><b>17</b>Option Chain · PCR · Max Pain</a><a href="#f18"><b>18</b>Futures Premium &amp; Cost of Carry</a><a href="#f19"><b>19</b>Derivative Summary</a><a href="#f20"><b>20</b>Black-Scholes &amp; Greeks</a><a href="#f21"><b>21</b>Option Payoff Calculator</a>
+  <h4>D · Market intelligence</h4>
+  <a href="#f22"><b>22</b>Index Puller &amp; Dragger</a><a href="#f23"><b>23</b>Group / Sector Analysis</a><a href="#f24"><b>24</b>Market Summary &amp; Breadth</a><a href="#f25"><b>25</b>Bhav Copy &amp; Delivery Volume</a><a href="#f26"><b>26</b>Bulk &amp; Block Deals</a>
+  <h4>E · Strategy &amp; automation</h4>
+  <a href="#f27"><b>27</b>Strategy Backtester</a><a href="#f28"><b>28</b>No-code Algo Builder</a><a href="#f29"><b>29</b>Risk &amp; Exit Engine</a><a href="#f30"><b>30</b>Option Pair Algos &amp; Baskets</a>
+  <a href="#review">Review &amp; gap analysis</a>
+</nav>
+<main>
+
+<section id="sources">
+<h2>Sources studied</h2>
+<div class="card">
+<h5>Products (from the Products page)</h5>
+<div class="prodgrid">
+  <div class="prod"><b>Spider IRIS+</b> <span class="price">₹75,000 + GST</span><br><span class="note">Real-time NSE cash + F&amp;O over the internet. Flagship: every feature below except the Algo engine. 27 feature screenshots.</span></div>
+  <div class="prod"><b>Spider IRIS</b> <span class="price">₹65,000 + GST</span><br><span class="note">Real-time NSE equity. Auto trendline, boring candles, comparative charts, group analysis, puller/dragger, technical query.</span></div>
+  <div class="prod"><b>Spider CTCL</b> <span class="price">₹38,000 + GST</span><br><span class="note">Equity market through a broker NEAT/CTCL feed; same analysis stack as IRIS.</span></div>
+  <div class="prod"><b>Spider IRIS EOD</b> <span class="price">₹26,000 + GST</span><br><span class="note">End-of-day + post-market NSE and F&amp;O intraday history, back testing, derivative reports (OI, payoff, expiry, Black-Scholes).</span></div>
+  <div class="prod"><b>Spider ACE PRO</b> <span class="price">₹19,000 + GST</span> · <b>ACE</b> <span class="price">₹17,000</span><br><span class="note">Multi-exchange charting: auto trendline, bhav copy, candlestick scanner, pivots, portfolio manager, report designer, strategy testing, technical query.</span></div>
+  <div class="prod"><b>Spider Algo</b> <span class="price">≈ ₹2 lakh (advanced, per CEO talk)</span><br><span class="note">No-code strategy builder, built-in backtested strategies, 150+ indicators, multi-condition logic, auto chart-pattern scanner, 55+ broker APIs, automated risk guard, live signal tracker.</span></div>
+</div>
+<h5>Tutorial videos analysed (50)</h5>
+<p class="note">Transcripts of all 50 were pulled (46 Hindi auto-captions, 4 English) and mined for the software features they demonstrate. The ones that drove this document most: Delta Dash webinars, “Tick Query &amp; Market Query breakouts”, “Secret indicator (Opening Range)”, “Numerical analysis”, “Group/sector analysis”, “Open Interest ki Paathshala”, “Pro option setup”, “New features in Spider Algo”, “Introducing Spider Algo (CEO)”, “Harmonic &amp; chart-pattern scanner”.</p>
+<div class="vids" id="vidgrid"></div>
+</div>
+</section>
+
+<section id="summary">
+<h2>Summary — the 30 features</h2>
+<div class="card">
+<table>
+<tr><th>#</th><th>Feature</th><th>Group</th><th>What makes it special</th><th>Where Spider shows it</th><th>Priority</th></tr>
+<tr><td>1</td><td>Delta Dash</td><td>Scanner</td><td>~100 indicator checks × 6 timeframes collapsed into one score per F&amp;O stock; +ve / −ve dashboards, sentiment</td><td>IRIS+ / videos</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>2</td><td>Technical Query</td><td>Scanner</td><td>No-code multi-condition, multi-timeframe screener over 100+ studies, live and EOD</td><td>All products</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>3</td><td>Market Query</td><td>Scanner</td><td>Price-action formulas with previous-N-day variables (PHIGH, PHIGHEST, PAVGQTY…)</td><td>IRIS+ / video</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>4</td><td>Tick Query</td><td>Scanner</td><td>Formula evaluated on every tick; fires the moment a stock satisfies it (volume burst, strong gap-up…)</td><td>IRIS+ / video</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>5</td><td>Event Selector / Rapid Fire</td><td>Scanner</td><td>Live stream of market events: bulk buying/selling, breakouts, high volume, new highs/lows</td><td>IRIS+, Algo</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>6</td><td>Action Replay</td><td>Practice</td><td>Replays a past session bar-by-bar with scanners running, to rehearse and validate queries</td><td>Videos</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>7</td><td>Candlestick Scanner</td><td>Scanner</td><td>Single-click scan of the whole market for 20+ candle patterns incl. boring/exciting candles</td><td>All products</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>8</td><td>Chart &amp; Harmonic Pattern Scanner</td><td>Scanner</td><td>Detects triangles, double tops/bottoms, H&amp;S, ABCD/Gartley/Bat/Butterfly/Crab</td><td>Algo page / videos</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>9</td><td>Opening Range indicator &amp; scanner</td><td>Intraday</td><td>Plots the range between two times; scans for breakouts and retests</td><td>“Secret indicator” video</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>10</td><td>Numerical Analysis</td><td>Intraday</td><td>Reversal scanner for highs ending in .90/.95 and lows ending in .05/.10</td><td>Video</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>11</td><td>Auto Trendline &amp; Auto S/R</td><td>Chart</td><td>Draws trendlines and support/resistance from swing points automatically</td><td>All products</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>12</td><td>Auto Supply / Demand Zones</td><td>Chart</td><td>Base of boring candles followed by an exciting candle = zone; scanned for breakouts</td><td>Boring candle cards, Algo page</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>13</td><td>Price-based chart types</td><td>Chart</td><td>Renko, Kagi, Point &amp; Figure, Darvas box, Heikin-Ashi, line-break</td><td>IRIS EOD, gallery</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>14</td><td>Comparative charts</td><td>Chart</td><td>Intraday and daily % performance of scrips vs each other, a group or the index</td><td>All products</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>15</td><td>Pivot, CPR &amp; Gann Square of 9</td><td>Levels</td><td>Classic/Fibonacci/Camarilla/Woodie pivots, CPR, daily/weekly/monthly, Gann levels</td><td>All products, gallery</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>16</td><td>Open Interest build-up report</td><td>F&amp;O</td><td>OI change × price change → long build-up, short build-up, short covering, long unwinding</td><td>IRIS+, EOD, videos</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>17</td><td>Option chain · PCR · Max pain</td><td>F&amp;O</td><td>Strike-wise OI/ΔOI, PCR, max pain, IV, support/resistance from OI</td><td>Videos (OI ki Paathshala, Delta Dash PCR)</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>18</td><td>Futures premium &amp; cost of carry</td><td>F&amp;O</td><td>Real-time premium/discount and annualised carry; rollover</td><td>IRIS+, gallery</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>19</td><td>Derivative summary report</td><td>F&amp;O</td><td>One scrip: every future and option, OI, ΔOI %, Greeks, calendar spreads; contract &amp; continuous charts</td><td>IRIS+, gallery</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>20</td><td>Black-Scholes calculator</td><td>F&amp;O</td><td>Fair value, Greeks and implied volatility with plots</td><td>IRIS+, EOD</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>21</td><td>Option strategy payoff calculator</td><td>F&amp;O</td><td>Multi-leg payoff, break-evens, P&amp;L at each step, templates (condor, butterfly, straddle…)</td><td>IRIS+, EOD</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>22</td><td>Index Puller &amp; Dragger</td><td>Market</td><td>Points each Nifty 50 stock adds to or takes from the index, with weight</td><td>IRIS, IRIS+, CTCL</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>23</td><td>Group / Sector analysis</td><td>Market</td><td>Ranks sectors and custom groups live; drill into the best and worst</td><td>All products, video</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>24</td><td>Market summary &amp; breadth</td><td>Market</td><td>Top traded, gainers/losers, 52-week and all-time high/low scrips, advance/decline</td><td>All products</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>25</td><td>Bhav copy &amp; delivery volume report</td><td>Market</td><td>Whole-exchange EOD with delivery % spikes and 52w/ATH proximity</td><td>All products, gallery</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>26</td><td>Bulk &amp; block deal tracker</td><td>Market</td><td>Tracks institutional deals and their follow-through</td><td>Tutorial video</td><td><span class="pill p-m">Med</span></td></tr>
+<tr><td>27</td><td>Strategy backtester</td><td>Strategy</td><td>Rules tested over history; trade list, win rate, drawdown, equity curve</td><td>All products, Algo</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>28</td><td>No-code algo builder &amp; auto execution</td><td>Automation</td><td>Indicator + price + time conditions, paper/live execution, live signal tracker, P&amp;L report</td><td>Spider Algo</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>29</td><td>Risk &amp; exit engine</td><td>Automation</td><td>4 targets + 4 stop-losses with partial quantities, indicator trailing, time window, day-loss kill switch</td><td>Spider Algo, videos</td><td><span class="pill p-h">High</span></td></tr>
+<tr><td>30</td><td>Option pair algos &amp; basket orders</td><td>Automation</td><td>Net-premium and delta-neutral entries/exits, one-click basket exit</td><td>CEO talk</td><td><span class="pill p-m">Med</span></td></tr>
+</table>
+</div>
+</section>
+
+<!-- ======================= A ======================= -->
+<h2>A · Scanners &amp; discovery</h2>
+
+<section id="f1" class="card feat">
+<h3><span class="n">01</span>Delta Dash — multi-timeframe indicator scoreboard</h3>
+<div class="tags"><span class="tag cat">Scanner</span><span class="tag src">IRIS+</span><span class="tag src">Videos: “Delta Dash key indicators”, “AI analysis tool”, “Delta Dash strategy with PCR &amp; OI”</span></div>
+<div class="gal">
+ <figure><img src="assets/frames/eSRpeRmYh7Q_468.jpg"><figcaption>DeltaDash Analysis Scoreboard: Total, Momentum, Breadth, PriceAction, Trend, Reversal, Data, Volatility, Volume (max 100)</figcaption></figure>
+ <figure><img src="assets/frames/m-Uhx4nDiOg_243.jpg"><figcaption>Positive dashboard (green) and negative dashboard (red)</figcaption></figure>
+ <figure><img src="assets/frames/eSRpeRmYh7Q_221.jpg"><figcaption>Price-action bucket: D/W/M highs &amp; lows, Open=Low/High, range breakout, NR4/NR7, SAR, pivot, VWAP, Vortex (17 pts)</figcaption></figure>
+ <figure><img src="assets/frames/eSRpeRmYh7Q_369.jpg"><figcaption>Breadth bucket: Chande VIDYA, Elder impulse, fractal chaos band, RMO, RSI, swing, relative strength</figcaption></figure>
+ <figure><img src="assets/frames/m-Uhx4nDiOg_1379.jpg"><figcaption>Delta Dash docked beside the intraday chart for entries</figcaption></figure>
+</div>
+<p><b>What it is.</b> A ranking system for the F&amp;O universe. For every stock (and Nifty, Bank Nifty, Midcap Nifty, Fin Nifty) it runs about 100 bullish and bearish indicator checks in each of six timeframes — <b>daily, 125 min, 75 min, 25 min, 15 min and 5 min</b> — and turns them into scores. The checks are grouped into buckets with fixed maximum points: Momentum (23), Breadth (21), Price Action (17), Trend (12), Reversal (11), Data (8), Volatility (4), Volume (4) = 100.</p>
+<div class="cols">
+<div>
+<h5>How Spider presents it</h5>
+<ul>
+<li><b>+ve Dashboard / −ve Dashboard</b> tabs: stocks sorted by bullish or bearish score, one column per timeframe (e.g. “SRF 44” = 44 checks bullish on the daily).</li>
+<li><b>Scoreboard</b> with bucket breakdown and a “Max Points” row; index rows on top.</li>
+<li><b>Sentiment</b> tab: overall positive % vs negative % per stock, without the timeframe detail.</li>
+<li>A total score of roughly <b>250–300</b> across timeframes marks a stock as “in momentum”; trainers pair it with PCR and OI for the entry.</li>
+<li>Described by Spider as “an advanced version of Technical Query that gives you the best filtered stocks for intraday”.</li>
+</ul>
+</div>
+<div>
+<h5>Build specification</h5>
+<ul>
+<li><b>Universe:</b> F&amp;O underlyings (≈ 220 from the Upstox NSE_FO master) + 4 indices.</li>
+<li><b>Data:</b> 1-minute candles (Upstox intraday + historical v3), resampled to 5/15/25/75/125 min; daily from Upstox <code>/v3/historical-candle/…/days/1</code>.</li>
+<li><b>Checks:</b> each check returns +1 (bullish), −1 (bearish) or 0; bucket score = count of +1; timeframe score = sum of buckets; total = Σ timeframes. Same for bearish side.</li>
+<li><b>Output:</b> table with Total, per-bucket, per-timeframe columns, colour-graded; sentiment % = bull / (bull + bear).</li>
+<li><b>Refresh:</b> every minute in market hours, on the last completed bar.</li>
+</ul>
+</div>
+</div>
+<div class="why"><b>Why it’s useful:</b> it replaces watching 200 charts in six timeframes with one sorted list. A stock that is bullish on every timeframe at once is where intraday momentum is most likely to continue; disagreement between timeframes warns of chop. The bucket breakdown explains <i>why</i> a stock ranks high.</div>
+<div class="impl"><b>Portal:</b> <code>Scanners › Delta Dash</code> — backend <code>backend/app/deltadash.py</code> (≈100 checks over 25+ indicators), API <code>GET /api/deltadash</code>.</div>
+</section>
+
+<section id="f2" class="card feat">
+<h3><span class="n">02</span>Technical Query — no-code multi-condition screener</h3>
+<div class="tags"><span class="tag cat">Scanner</span><span class="tag src">All products</span><span class="tag src">Video: “Multiple stocks breakout using multiple indicators”</span></div>
+<div class="gal">
+ <figure><img src="assets/products/IRIS-PLUS25.png"><figcaption>Technical Query product card</figcaption></figure>
+ <figure><img src="assets/products/IRIS-PLUS23.png"><figcaption>Report Designer — custom report with 100+ studies</figcaption></figure>
+ <figure><img src="assets/frames/lQbTszfLeg4_508.jpg"><figcaption>Query results used to find breakouts</figcaption></figure>
+</div>
+<p><b>What it is.</b> The core screener: the user builds a list of conditions from studies (RSI, MACD, moving averages, Supertrend, ADX, Bollinger…), price fields and constants, each on a chosen timeframe, joins them with AND/OR, and runs it over a group (Nifty 50, F&amp;O, Nifty 500, a custom group) — live during the session or on end-of-day data. Report Designer extends it: the result grid can carry any study as an extra column.</p>
+<div class="cols">
+<div>
+<h5>How Spider presents it</h5>
+<ul><li>Condition rows: <i>study (params) · timeframe · operator · study/value</i>, operators &gt;, &lt;, =, crosses above, crosses below.</li>
+<li>Saved queries, re-run on a click; results sent to a group or a chart.</li>
+<li>Used live during the session and after the close for swing setups.</li></ul>
+</div>
+<div>
+<h5>Build specification</h5>
+<ul><li>JSON condition tree: <code>{op:"AND", rules:[{left:{ind:"RSI",params:[14],tf:"15m"}, cmp:"crosses_above", right:{value:60}}]}</code>.</li>
+<li>Indicator library (≈40 indicators, 100+ outputs) evaluated vectorised with pandas/numpy.</li>
+<li>Lookback “within N bars” option for crossovers; shift (previous bar) for any operand.</li>
+<li>Result grid: symbol, LTP, % change, volume, plus user-picked report columns; click → chart.</li>
+<li>Saved queries in <code>data/queries.json</code>; the same engine powers the backtester and the algo builder.</li></ul>
+</div></div>
+<div class="why"><b>Why it’s useful:</b> it turns a trader’s written rules into a repeatable, market-wide filter. One query replaces hours of flipping charts and removes selection bias.</div>
+<div class="impl"><b>Portal:</b> <code>Scanners › Technical Query</code> — <code>backend/app/query.py</code>, <code>POST /api/scan/technical</code>.</div>
+</section>
+
+<section id="f3" class="card feat">
+<h3><span class="n">03</span>Market Query — price-action formulas with previous-day variables</h3>
+<div class="tags"><span class="tag cat">Scanner</span><span class="tag src">IRIS+</span><span class="tag src">Video: “Identify breakouts using Tick Query &amp; Market Query”</span></div>
+<div class="gal">
+ <figure><img src="assets/frames/nxUYbfsudlI_189.jpg"><figcaption>Market Query window (rate, % chg, qty, value filters, additional columns) and the variable list</figcaption></figure>
+ <figure><img src="assets/frames/nxUYbfsudlI_1960.jpg"><figcaption>Sample Market Query and Tick Query formulas from the webinar</figcaption></figure>
+</div>
+<p><b>What it is.</b> A formula screener on the current day’s OHLC/volume against named variables from earlier days. Variables seen in the software: <code>PClose PHigh PLow POpen PQty PValue PTrades</code> (previous day), <code>PClose2 PHigh2 PLow2 …</code> up to 5 days back, <code>PHighest PLowest PAvgQty</code> (over the last 5 bars). Filters: price range, % change range, minimum quantity, minimum value (₹ lakh), minimum ticks, group. Extra columns: PHighest, pivot R1–R4, S1–S4.</p>
+<pre>CLOSE &gt; PHIGHEST AND PCLOSE &lt; PHIGH2 AND PCLOSE2 &lt; PHIGH3      (fresh 5-day breakout)
+CLOSE &gt; PHIGHEST AND QTY &gt; PAVGQTY                              (breakout on volume, EOD)</pre>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Breakouts, inside days, gap-ups and NR patterns are all simple comparisons with prior days — a formula box lets traders express them exactly, without indicator lag.</p></div>
+<div><h5>Build specification</h5><ul><li>Safe expression parser (AND/OR/NOT, + − * /, comparisons, parentheses) — no <code>eval</code>.</li><li>Variables computed per symbol from daily candles + today’s live quote.</li><li>Pre-filters applied first, extra columns appended; runs on the whole universe in &lt;1 s.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Scanners › Market Query</code> — <code>backend/app/formula.py</code>, <code>POST /api/scan/market</code>.</div>
+</section>
+
+<section id="f4" class="card feat">
+<h3><span class="n">04</span>Tick Query — real-time event formulas</h3>
+<div class="tags"><span class="tag cat">Scanner</span><span class="tag src">IRIS+</span><span class="tag src">Videos: “Catch sudden rise or fall in Nifty/Bank Nifty”, Tick &amp; Market Query webinar</span></div>
+<div class="gal">
+ <figure><img src="assets/products/IRIS-PLUS01.png"><figcaption>“Event Selector, Tick Query, Market Query — scan the entire market”</figcaption></figure>
+ <figure><img src="assets/frames/nxUYbfsudlI_1201.jpg"><figcaption>Tick Query windows running during Action Replay</figcaption></figure>
+ <figure><img src="assets/frames/WtiBWxCkZw8_34.jpg"><figcaption>Catching a sudden move in Nifty</figcaption></figure>
+</div>
+<p><b>What it is.</b> Same formula language as Market Query but evaluated on every incoming tick, with a minimum quantity per tick and a “Diff” threshold. Each time a scrip satisfies the formula a row is appended (time, scrip, rate, qty, % chg) — a running tape of qualifying events rather than a static result list.</p>
+<pre>close &gt; phigh and close = high                        (Bullish 1)
+open = low and close = high                           (Bullish 2)
+low &lt; plow and close = high                           (Intraday reversal)
+low &gt; pclose and close = high                         (Gap up)
+low &gt; phigh and close = high                          (Strong gap up)
+((value &gt; pvalue*1.25) or (qty &gt; pqty*1.25)) and close = high   (Volume breakout)</pre>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Breakouts are time-critical. A tick query flags the stock the second it makes a new high on expanding volume, when the move is still young, across hundreds of scrips at once.</p></div>
+<div><h5>Build specification</h5><ul><li>Live engine polls Upstox full quotes for the universe (≈ every 2 s; 500 keys per call) and keeps per-tick deltas (Δqty, Δprice, speed).</li><li>Formula evaluated per update with variables from #3 plus <code>TICKQTY, CHG1M, CHG5M</code>.</li><li>Fires once per scrip per cooldown; rows streamed to the UI; optional sound.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Scanners › Tick Query</code> — <code>backend/app/live.py</code> + <code>formula.py</code>, <code>/api/tickquery/*</code>.</div>
+</section>
+
+<section id="f5" class="card feat">
+<h3><span class="n">05</span>Event Selector / Rapid Fire — live market-event stream</h3>
+<div class="tags"><span class="tag cat">Scanner</span><span class="tag src">IRIS+, CTCL</span><span class="tag src">Spider Algo “Rapid Fire” (CEO talk)</span></div>
+<div class="gal">
+ <figure><img src="assets/products/CTCL14.png"><figcaption>Event Selector: bulk buying/selling, breakouts, high volume, all-time high/low</figcaption></figure>
+ <figure><img src="assets/frames/pVKfzn2c7_I_636.jpg"><figcaption>Signal tracker listing events as they fire</figcaption></figure>
+</div>
+<p><b>What it is.</b> A catalogue of predefined events the system tracks for every scrip all day, so the trader doesn’t have to write formulas: <i>bulk buying / bulk selling</i> (bid or ask side quantity far above normal), <i>price breakout / breakdown</i> of day, previous day, 52-week and all-time levels, <i>volume spike</i> vs average, <i>sudden rise / sudden fall</i> (x % in y minutes), <i>OI spike</i>, <i>gap up / gap down</i>, <i>open = high / open = low</i>. “Rapid Fire” in Spider Algo shows the same stream as trade opportunities.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>It is the market’s “breaking news” feed: you see where action is happening right now instead of hunting for it in 50–100 charts.</p></div>
+<div><h5>Build specification</h5><ul><li>Event detectors in the live engine (thresholds configurable); each event: time, symbol, type, detail, price, % chg.</li><li>Filters by event type and group; counts per type; history kept for the day (and recorded to disk).</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Scanners › Event Selector</code> — <code>backend/app/events.py</code>, <code>GET /api/events</code>.</div>
+</section>
+
+<section id="f6" class="card feat">
+<h3><span class="n">06</span>Action Replay — replay a past session with scanners running</h3>
+<div class="tags"><span class="tag cat">Practice / validation</span><span class="tag src">Video: Tick &amp; Market Query webinar</span></div>
+<div class="gal">
+ <figure><img src="assets/frames/nxUYbfsudlI_569.jpg"><figcaption>Action Replay: File › Intraday history → replay with queries running</figcaption></figure>
+</div>
+<p><b>What it is.</b> Loads the intraday history of a past day and plays it back (pause, speed, step), feeding the charts, Market Query and Tick Query as if live. Trainers use it to show how a query would have caught the day’s breakouts.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Test and practise intraday setups on any day — including weekends — and see exactly when a scanner would have fired, without waiting for the market or risking money.</p></div>
+<div><h5>Build specification</h5><ul><li>Pick a date and a universe (e.g. Nifty 50); 1-minute candles from Upstox historical v3 (local 5-minute parquet as fallback).</li><li>Replay clock (1×…60×), play/pause/step; at each step the current partial day is visible to: chart, Market Query formula, events.</li><li>Fired signals listed with time; click to jump the chart.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Practice › Action Replay</code> — <code>backend/app/replay.py</code>, <code>/api/replay/*</code>.</div>
+</section>
+
+<section id="f7" class="card feat">
+<h3><span class="n">07</span>Candlestick Scanner (with Boring / Exciting candles)</h3>
+<div class="tags"><span class="tag cat">Scanner</span><span class="tag src">All products</span></div>
+<div class="gal">
+ <figure><img src="assets/gallery/CandlestickScanner.jpg"><figcaption>Candlestick Scanner</figcaption></figure>
+ <figure><img src="assets/products/IRIS-PLUS06.png"><figcaption>Doji, Hammer, Dark cloud cover… in a single click</figcaption></figure>
+ <figure><img src="assets/products/IRIS-PLUS05.png"><figcaption>Boring candle: body &lt; 50 % of its high–low range</figcaption></figure>
+</div>
+<p><b>What it is.</b> Scans a whole group for candlestick patterns on the chosen timeframe and lookback: single (Doji, Hammer, Hanging man, Inverted hammer, Shooting star, Marubozu, Spinning top), double (Bullish/Bearish engulfing, Harami, Piercing line, Dark cloud cover, Tweezer top/bottom) and triple (Morning star, Evening star, Three white soldiers, Three black crows). Spider’s own “Boring candle” (body &lt; 50 % of range) and its opposite, the exciting candle, feed supply/demand analysis.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Reversal and continuation patterns at key levels are high-probability triggers; scanning removes the need to eyeball every chart and adds trend context (pattern after a down-move vs up-move).</p></div>
+<div><h5>Build specification</h5><ul><li>Pattern functions on OHLC arrays with trend context (5-bar slope) and body/shadow ratios.</li><li>Inputs: group, timeframe, patterns, “within last N bars”. Output: symbol, pattern, bias, bar time, close; markers on the chart.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Scanners › Candlestick</code> — <code>backend/app/patterns.py</code>, <code>POST /api/scan/candles</code>.</div>
+</section>
+
+<section id="f8" class="card feat">
+<h3><span class="n">08</span>Chart &amp; Harmonic Pattern Scanner</h3>
+<div class="tags"><span class="tag cat">Scanner</span><span class="tag src">Spider Algo: “Auto chart pattern scanner”</span><span class="tag src">Videos: harmonic patterns, advance swing moves</span></div>
+<div class="gal">
+ <figure><img src="assets/frames/RzGBUnWuVMg_173.jpg"><figcaption>Harmonic pattern drawn on the chart with the scanner result list</figcaption></figure>
+ <figure><img src="assets/frames/RzGBUnWuVMg_443.jpg"><figcaption>Bearish harmonic (red) with its PRZ</figcaption></figure>
+ <figure><img src="assets/frames/lQbTszfLeg4_149.jpg"><figcaption>Types of breakout: chart patterns, S/R, consolidation, indicator, trendline</figcaption></figure>
+</div>
+<p><b>What it is.</b> Swing-point (zig-zag) based recognition of classical chart patterns — double top/bottom, head &amp; shoulders (and inverse), ascending/descending/symmetric triangles, rectangles/flags — and harmonic XABCD patterns (AB=CD, Gartley, Bat, Butterfly, Crab) with their potential reversal zone. In the video, the scanner is run on the F&amp;O group, daily, last 15 bars; results (e.g. “Tata Motors — symmetric triangle”, “ACC — double bottom”) are saved to a group and confirmed with Fibonacci 61.8–100 % and supply zones.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Patterns give a defined entry, stop and target; harmonics in particular give a precise reversal zone. Automatic detection finds them early and objectively.</p></div>
+<div><h5>Build specification</h5><ul><li>Zig-zag pivots by % threshold or ATR; pattern rules with tolerance on Fibonacci ratios.</li><li>Output: pattern, direction, pivot points (drawn as polyline), completion date, PRZ / breakout level, target.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Scanners › Chart &amp; Harmonic</code> + chart overlay — <code>patterns.py</code>, <code>POST /api/scan/patterns</code>.</div>
+</section>
+
+<section id="f9" class="card feat">
+<h3><span class="n">09</span>Opening Range indicator &amp; breakout scanner</h3>
+<div class="tags"><span class="tag cat">Intraday</span><span class="tag src">Video: “The secret indicator of Spider Software — Do you know? Ep. 1”</span></div>
+<div class="gal">
+ <figure><img src="assets/frames/rbs_EDN8M4Q_153.jpg"><figcaption>Study: intraday high–low range between two times (parameters From / To HH:MM)</figcaption></figure>
+ <figure><img src="assets/frames/rbs_EDN8M4Q_234.jpg"><figcaption>Opening-range lines on the chart, breakout and retest</figcaption></figure>
+</div>
+<p><b>What it is.</b> A study that plots the high and low between two times (e.g. 09:15–09:30) and extends them for the day. The video’s rule: a stock that never breaks its opening range rarely trends, so don’t trade it; a breakout after consolidation gives a move; the broken level then acts as support/resistance for a retest entry with a small stop.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>One of the most reliable intraday frameworks; scanning it market-wide shows which stocks have broken out (and in which direction) at any moment.</p></div>
+<div><h5>Build specification</h5><ul><li>Inputs: from/to time, buffer %, volume confirmation.</li><li>Scanner states: inside range / broke up / broke down / retesting, with breakout time and distance %.</li><li>Chart overlay: OR high/low lines + shaded band.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Scanners › Opening Range</code> + chart overlay — <code>backend/app/intraday.py</code>.</div>
+</section>
+
+<section id="f10" class="card feat">
+<h3><span class="n">10</span>Numerical Analysis reversal scanner</h3>
+<div class="tags"><span class="tag cat">Intraday</span><span class="tag src">Video: “This new NUMERICAL ANALYSIS trading strategy”</span></div>
+<p><b>What it is.</b> A Spider technique: trends often end where price makes a high whose decimal part is <b>.90 or .95</b>, or a low whose decimal part is <b>.05 or .10</b>. The software provides a study that marks such turning points and a scanner for stocks that have just formed one (and then reversed), as an early end-of-trend warning.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>An unusual, rule-based exhaustion signal that is cheap to compute and fires early — useful as a confirmation for exits or counter-trend entries.</p></div>
+<div><h5>Build specification</h5><ul><li>For each bar that is a swing high (n-bar fractal) check <code>frac(high) ∈ {0.90, 0.95}</code>; swing low <code>frac(low) ∈ {0.05, 0.10}</code>; tolerance configurable.</li><li>Confirmation: next bar closes back below/above; output bias, level, time.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Scanners › Numerical</code> + chart markers — <code>intraday.py</code>.</div>
+</section>
+
+<!-- ======================= B ======================= -->
+<h2>B · Charting intelligence</h2>
+
+<section id="f11" class="card feat">
+<h3><span class="n">11</span>Auto Trendline &amp; Auto Support/Resistance</h3>
+<div class="tags"><span class="tag cat">Chart</span><span class="tag src">All products</span><span class="tag src">Algo page: auto S/R, auto trendline volume breakouts</span></div>
+<div class="gal">
+ <figure><img src="assets/gallery/AutoTrendline.jpg"><figcaption>Auto Trendline</figcaption></figure>
+ <figure><img src="assets/products/IRIS-PLUS02.png"><figcaption>Trend lines drawn automatically; combined with swing they reveal triangles, H&amp;S</figcaption></figure>
+ <figure><img src="assets/products/IRIS-PLUS18.png"><figcaption>Market tools: retracement, extensions, price channels</figcaption></figure>
+</div>
+<p><b>What it is.</b> The chart draws the active up- and down-trendlines from recent swing highs/lows and horizontal support/resistance from clusters of pivots, without the user drawing anything. The algo page adds scanning for <i>volume breakouts of auto trendlines</i>.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Removes subjectivity, works on every timeframe instantly, and makes trendline breakouts scannable across the market.</p></div>
+<div><h5>Build specification</h5><ul><li>Fractal pivots (n bars each side); trendline = line through the two most recent qualifying pivots with no close violating it in between; projected to the last bar.</li><li>S/R = pivot prices clustered within 0.5×ATR, ranked by touches and recency.</li><li>Breakout flag when close crosses line with volume &gt; 1.5× average.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Charts</code> overlay “Auto trendlines / Auto S/R” — <code>backend/app/levels.py</code>.</div>
+</section>
+
+<section id="f12" class="card feat">
+<h3><span class="n">12</span>Auto Supply &amp; Demand Zones</h3>
+<div class="tags"><span class="tag cat">Chart</span><span class="tag src">Boring candle cards</span><span class="tag src">Algo page: Auto-Supply/Demand zone</span></div>
+<div class="gal"><figure><img src="assets/products/IRISNSE02.png"><figcaption>Boring candles — the building block of a zone</figcaption></figure></div>
+<p><b>What it is.</b> A zone is a <b>base</b> of 1–6 boring candles (body &lt; 50 % of range) followed by an <b>exciting</b> candle (body &gt; 70 % of range, range &gt; 1.2×ATR) leaving the base. Leaving upwards = demand zone (rally-base-rally or drop-base-rally), downwards = supply zone. Zones stay “fresh” until price returns; touched zones weaken, broken zones are removed.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Zones mark where institutions left unfilled orders — the best risk/reward entries are on the first return to a fresh zone.</p></div>
+<div><h5>Build specification</h5><ul><li>Zone = [low of base, max(body tops)] for demand; mirror for supply; status fresh/tested/broken; strength = departure size / base width.</li><li>Shaded rectangles on chart; scanner for “price inside a fresh zone now”.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> chart overlay + <code>Scanners › Chart &amp; Harmonic</code> zone mode — <code>levels.py</code>.</div>
+</section>
+
+<section id="f13" class="card feat">
+<h3><span class="n">13</span>Price-based chart types (Renko, Kagi, P&amp;F, Darvas, Heikin-Ashi, Line-break)</h3>
+<div class="tags"><span class="tag cat">Chart</span><span class="tag src">IRIS EOD, IRIS+, gallery</span></div>
+<div class="gal">
+ <figure><img src="assets/gallery/PriceBasedChartTypes.jpg"><figcaption>Price-based chart types</figcaption></figure>
+ <figure><img src="assets/products/IRIS-EOD06.png"><figcaption>Point &amp; Figure, Renko, Kagi, Darvas box</figcaption></figure>
+</div>
+<p><b>What it is.</b> Charts whose x-axis advances on price movement, not time: Renko bricks (fixed or ATR size), Kagi lines (reversal amount, thick/thin on shoulder/waist breaks), Point &amp; Figure columns of X and O (box size, 3-box reversal), Darvas boxes drawn over candles, plus Heikin-Ashi and 3-line-break.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>They filter noise, make trend and breakouts unambiguous, and produce clean, testable signals (e.g. P&amp;F double-top buy, Renko colour change).</p></div>
+<div><h5>Build specification</h5><ul><li>Server-side transforms return synthetic OHLC bricks/columns with the source time of each; rendered as candles; P&amp;F rendered as X/O grid.</li><li>Parameters: box/brick size (absolute, %, ATR), reversal count, Darvas lookback.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Charts</code> › chart type selector — <code>backend/app/charttypes.py</code>.</div>
+</section>
+
+<section id="f14" class="card feat">
+<h3><span class="n">14</span>Comparative charts (intraday &amp; daily relative performance)</h3>
+<div class="tags"><span class="tag cat">Chart</span><span class="tag src">All products</span></div>
+<div class="gal">
+ <figure><img src="assets/products/IRIS-PLUS15.png"><figcaption>Intraday comparative chart</figcaption></figure>
+ <figure><img src="assets/frames/WtiBWxCkZw8_89.jpg"><figcaption>Several scrips plotted as % change from the open</figcaption></figure>
+</div>
+<p><b>What it is.</b> Plots several scrips (or a scrip vs its sector index or Nifty) as % change from a common start — intraday from the open or over N days — to see which outperform and which lag. Ratio (relative-strength) line and RS ranking table alongside.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Leadership is the best momentum filter: buy the strongest stock in the strongest sector, short the weakest. A falling market with a rising stock is a tell.</p></div>
+<div><h5>Build specification</h5><ul><li>Up to 8 series, intraday 1/5-min or daily; normalised to 0 %; RS = price / benchmark rebased; table with % and RS rank.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Charts › Compare</code> — <code>GET /api/compare</code>.</div>
+</section>
+
+<section id="f15" class="card feat">
+<h3><span class="n">15</span>Pivot, CPR &amp; Gann Square-of-9 levels</h3>
+<div class="tags"><span class="tag cat">Levels</span><span class="tag src">All products, gallery</span></div>
+<div class="gal">
+ <figure><img src="assets/products/IRIS-PLUS21.png"><figcaption>Pivot calculator (daily, weekly, monthly, quarterly)</figcaption></figure>
+ <figure><img src="assets/gallery/GannSquareof9.jpg"><figcaption>Gann Square of 9 tool</figcaption></figure>
+</div>
+<p><b>What it is.</b> Calculator and chart overlay for Classic, Fibonacci, Camarilla and Woodie pivots plus the Central Pivot Range (TC/BC and width), for daily/weekly/monthly/quarterly periods; and Gann Square-of-9 support/resistance levels from a price (√price ± n×0.125 steps → 45°, 90°, 180°… levels).</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Levels known to the whole market become self-fulfilling; a narrow CPR predicts trending days; Gann levels give intraday targets that manual calculation makes impractical.</p></div>
+<div><h5>Build specification</h5><ul><li>Period high/low/close from daily candles; formulas for each pivot family; CPR width % flag (narrow &lt; 0.25 %).</li><li>Gann: levels at (√P ± k/8)² for k = 1…8, buy/sell above/below.</li><li>Scanner: stocks with narrow CPR / price near a level.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Tools › Pivot &amp; Gann</code> + chart overlay — <code>levels.py</code>.</div>
+</section>
+
+<!-- ======================= C ======================= -->
+<h2>C · Derivatives analytics</h2>
+
+<section id="f16" class="card feat">
+<h3><span class="n">16</span>Open Interest build-up report</h3>
+<div class="tags"><span class="tag cat">F&amp;O</span><span class="tag src">IRIS+, IRIS EOD</span><span class="tag src">Videos: “Open Interest ki Paathshala”, “Market sentiment using OI”, “Correct way of using OI”</span></div>
+<div class="gal">
+ <figure><img src="assets/products/IRIS-PLUS19.png"><figcaption>Real-time OI report with price % change filter</figcaption></figure>
+ <figure><img src="assets/thumbs/BS2HaVe6sGM.jpg"><figcaption>OI ki Paathshala — OI is the key for options</figcaption></figure>
+</div>
+<p><b>What it is.</b> For every F&amp;O future: price change and OI change vs previous day, classified as <b>Long build-up</b> (price ↑ OI ↑), <b>Short build-up</b> (price ↓ OI ↑), <b>Short covering</b> (price ↑ OI ↓), <b>Long unwinding</b> (price ↓ OI ↓). Filters on % change of price and OI; intraday OI change vs morning for the day’s positioning.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Price says what happened; OI says whether fresh money is behind it. Long build-up confirms an up-move; short covering rallies fade. Sorting the F&amp;O list by ΔOI shows where big positions are being built.</p></div>
+<div><h5>Build specification</h5><ul><li>Near-month futures quotes (LTP, OI) from Upstox; previous-day close and OI from the daily candle (7th field = OI).</li><li>Columns: symbol, LTP, %chg, OI, ΔOI, ΔOI %, volume, build-up type; summary counts per type; filters.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Derivatives › OI Build-up</code> — <code>backend/app/derivatives.py</code>, <code>GET /api/fno/oi-buildup</code>.</div>
+</section>
+
+<section id="f17" class="card feat">
+<h3><span class="n">17</span>Option chain analytics — PCR, Max Pain, OI support/resistance</h3>
+<div class="tags"><span class="tag cat">F&amp;O</span><span class="tag src">Videos: “Delta Dash strategy with PCR &amp; OI”, “Pro option setup”, OI series</span></div>
+<div class="gal">
+ <figure><img src="assets/frames/2_rkYt-WFsQ_1677.jpg"><figcaption>Call and put premium plotted under the index chart with a 21-period average</figcaption></figure>
+ <figure><img src="assets/frames/2_rkYt-WFsQ_656.jpg"><figcaption>Index chart with option-derived levels</figcaption></figure>
+</div>
+<p><b>What it is.</b> Strike-wise call/put OI, change in OI, volume, IV and Greeks; <b>PCR</b> (total and strike-wise, OI and volume), <b>max pain</b> (strike where option writers lose least), highest call-OI strike = resistance, highest put-OI strike = support, ATM straddle price and the implied move. Trainers read PCR with Delta Dash for the day’s bias and track the ATM premium vs its 21-period average for entries.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Option writers are the market’s best-capitalised participants; where they sit tells you the expected range and the levels they defend.</p></div>
+<div><h5>Build specification</h5><ul><li>Upstox <code>/v2/option/chain</code> (IV and Greeks included) for any underlying/expiry.</li><li>Max pain: for each strike K, Σ writers’ payout; minimum wins. PCR = ΣPE OI / ΣCE OI. Expected move = ATM straddle.</li><li>Charts: OI and ΔOI bars by strike; ATM premium chart with SMA 21 from 1-min candles.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Derivatives › Option Chain</code> — <code>GET /api/fno/chain</code>.</div>
+</section>
+
+<section id="f18" class="card feat">
+<h3><span class="n">18</span>Futures premium / discount &amp; cost-of-carry (Expiry report)</h3>
+<div class="tags"><span class="tag cat">F&amp;O</span><span class="tag src">IRIS+, gallery</span></div>
+<div class="gal">
+ <figure><img src="assets/gallery/FuturesPremiumReport-SpiderSoftware.jpg"><figcaption>Futures Premium Report</figcaption></figure>
+ <figure><img src="assets/products/IRIS-PLUS11.png"><figcaption>Expiry report — cost of carry</figcaption></figure>
+</div>
+<p><b>What it is.</b> Real-time premium (future − spot) in points and %, annualised cost of carry = (F/S − 1) × 365/days-to-expiry, for near, next and far months, with filters. Widening premium = bullish mood; widening discount = bearish. Calendar spreads and rollover % (next-month OI share) near expiry.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Abnormal carry flags heavy long or short positioning, arbitrage and dividend effects; rising discounts in many stocks at once warn of broad bearishness.</p></div>
+<div><h5>Build specification</h5><ul><li>Spot (NSE_EQ) and futures (NSE_FO FUT) quotes for all underlyings; days to expiry from the instrument master.</li><li>Columns: spot, near/next/far price, premium, premium %, carry % p.a., OI per month, rollover %, spread near–next.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Derivatives › Futures Premium</code> — <code>GET /api/fno/premium</code>.</div>
+</section>
+
+<section id="f19" class="card feat">
+<h3><span class="n">19</span>Derivative summary report (+ contract &amp; continuous futures chart)</h3>
+<div class="tags"><span class="tag cat">F&amp;O</span><span class="tag src">IRIS+, IRIS EOD, gallery</span></div>
+<div class="gal">
+ <figure><img src="assets/gallery/DerivativeSummaryReport.jpg"><figcaption>Derivative Summary Report</figcaption></figure>
+ <figure><img src="assets/products/IRIS-PLUS07.png"><figcaption>Contract &amp; continuous (near/next/far) charts</figcaption></figure>
+</div>
+<p><b>What it is.</b> Pick one underlying; see every futures contract and every option (by expiry) with LTP, % change, OI, ΔOI %, volume and Greeks in one screen, plus the calendar spread report. A continuous-futures chart stitches near-month contracts for long-term views.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>One click replaces a dozen screens: futures basis, option positioning and Greeks for a stock you are about to trade.</p></div>
+<div><h5>Build specification</h5><ul><li>Instrument master → all contracts of the underlying; quotes in one batch; chain for selected expiry with Greeks; spreads near−next, next−far.</li><li>Continuous chart: daily candles of each contract joined at rollover dates.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Derivatives › Derivative Summary</code> — <code>GET /api/fno/summary</code>.</div>
+</section>
+
+<section id="f20" class="card feat">
+<h3><span class="n">20</span>Black-Scholes option calculator with Greeks &amp; implied volatility</h3>
+<div class="tags"><span class="tag cat">F&amp;O</span><span class="tag src">IRIS+, IRIS EOD</span></div>
+<div class="gal"><figure><img src="assets/products/IRIS-PLUS04.png"><figcaption>Black-Scholes option calculator</figcaption></figure></div>
+<p><b>What it is.</b> Fair value of a call/put from spot, strike, days, rate, dividend yield and volatility; Delta, Gamma, Theta, Vega, Rho; implied volatility from a market price; plots of value and each Greek against spot and against time.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Tells whether an option is cheap or rich, how it will react to moves and time decay, and lets traders test “what if” before buying premium.</p></div>
+<div><h5>Build specification</h5><ul><li>Black-Scholes-Merton with continuous dividend; IV by Brent/Newton; plots ±20 % spot range.</li><li>“Load from chain” to fill spot, strike, expiry, market price.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Derivatives › Option Calculator</code> — <code>POST /api/fno/bs</code>.</div>
+</section>
+
+<section id="f21" class="card feat">
+<h3><span class="n">21</span>Option strategy payoff calculator</h3>
+<div class="tags"><span class="tag cat">F&amp;O</span><span class="tag src">IRIS+, IRIS EOD</span><span class="tag src">Spider Algo “Easy options”</span></div>
+<div class="gal"><figure><img src="assets/products/IRIS-PLUS20.png"><figcaption>Pay-off calculator: break-even and P&amp;L at each step; condors, butterflies, straddles, verticals, covered calls</figcaption></figure></div>
+<p><b>What it is.</b> Build any multi-leg position (options and futures, buy/sell, lots, premium) or pick a template — long/short straddle, strangle, bull/bear call/put spreads, iron condor, iron butterfly, butterfly, ratio spread, covered call. Shows payoff at expiry and today (Black-Scholes), break-evens, max profit/loss, net premium, net Greeks, and a P&amp;L table at each price step.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Every option trade should be seen as a payoff before it is placed; templates on the live chain make structures one click away.</p></div>
+<div><h5>Build specification</h5><ul><li>Legs filled from the live chain (premium, IV); payoff vectorised over a price grid; T+0 curve with BS at current IV.</li><li>Template generator around ATM with width input; save/load positions.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Derivatives › Strategy Payoff</code> — <code>POST /api/fno/payoff</code>.</div>
+</section>
+
+<!-- ======================= D ======================= -->
+<h2>D · Market intelligence</h2>
+
+<section id="f22" class="card feat">
+<h3><span class="n">22</span>Index Puller &amp; Dragger</h3>
+<div class="tags"><span class="tag cat">Market</span><span class="tag src">IRIS, IRIS+, CTCL</span></div>
+<div class="gal"><figure><img src="assets/products/IRIS-PLUS14.png"><figcaption>Index pullers &amp; draggers with market cap and free float</figcaption></figure></div>
+<p><b>What it is.</b> For Nifty 50 (and Bank Nifty), each constituent’s contribution in index points = weight × % change × index previous close. Sorted lists of stocks pulling the index up and dragging it down; net of the two equals the index move.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Shows whether an index move is broad or carried by two heavyweights — essential context for index option traders.</p></div>
+<div><h5>Build specification</h5><ul><li>Free-float weights (editable table; refreshed from quotes × float shares), live % change from quotes.</li><li>Bar chart of contributions; totals; breadth within the index.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Market › Puller &amp; Dragger</code> — <code>GET /api/market/pullers</code>.</div>
+</section>
+
+<section id="f23" class="card feat">
+<h3><span class="n">23</span>Group / Sectoral analysis</h3>
+<div class="tags"><span class="tag cat">Market</span><span class="tag src">All products, gallery</span><span class="tag src">Video: “Day trading made simple”</span></div>
+<div class="gal">
+ <figure><img src="assets/gallery/GroupAnalysis.jpg"><figcaption>Group Analysis: top gainer / loser groups, drill-down</figcaption></figure>
+ <figure><img src="assets/products/IRIS-PLUS13.png"><figcaption>Group analysis product card</figcaption></figure>
+</div>
+<p><b>What it is.</b> Ranks sectoral indices (All Indices sorted by % change) and Spider’s own groups (sector baskets, custom user groups) by average % change, advance/decline and volume; drill into a group to see its stocks. The video’s routine: after a big gap, sort sectors by % change at 09:42 and again at 10:00, trade the weakest stocks of the weakest sector (or the reverse).</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Money rotates by sector; trading with the sector’s flow raises the hit rate, and the drill-down finds the best vehicle.</p></div>
+<div><h5>Build specification</h5><ul><li>NSE sectoral indices live from Upstox; stock-to-sector map; custom groups CRUD.</li><li>Group metrics: avg % chg, A/D, best/worst member, volume ratio; heat-map tiles; snapshots over time for rotation.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Market › Sector &amp; Groups</code> — <code>GET /api/market/sectors</code>, <code>/api/groups</code>.</div>
+</section>
+
+<section id="f24" class="card feat">
+<h3><span class="n">24</span>Market summary &amp; breadth dashboard</h3>
+<div class="tags"><span class="tag cat">Market</span><span class="tag src">All products</span></div>
+<div class="gal">
+ <figure><img src="assets/products/IRIS-PLUS17.png"><figcaption>Market summary: top traded, gainers/losers, 52-week and all-time high/low scrips live</figcaption></figure>
+ <figure><img src="assets/products/ACE-PRO02.png"><figcaption>Market summary (ACE)</figcaption></figure>
+</div>
+<p><b>What it is.</b> One screen with indices, advance/decline ratio, top gainers and losers, most active by volume and value, stocks at new 52-week and all-time highs/lows (live), and the % of stocks above VWAP / previous close.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>The first glance of the day: is the market broad or narrow, risk-on or risk-off, and which names are in play.</p></div>
+<div><h5>Build specification</h5><ul><li>Universe quotes from the live engine; 52w/ATH from daily candle history (cached).</li><li>Auto-refresh tiles; click any symbol → chart.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Dashboard</code> — <code>GET /api/market/summary</code>.</div>
+</section>
+
+<section id="f25" class="card feat">
+<h3><span class="n">25</span>Bhav copy &amp; delivery volume report</h3>
+<div class="tags"><span class="tag cat">Market</span><span class="tag src">All products, gallery</span><span class="tag src">Video: “How to pick momentum stocks” (delivery)</span></div>
+<div class="gal">
+ <figure><img src="assets/gallery/DeliveryVolumeReport.jpg"><figcaption>Delivery Volume Report</figcaption></figure>
+ <figure><img src="assets/products/IRIS-PLUS03.png"><figcaption>Bhav copy report with all-time and 52-week high/low proximity</figcaption></figure>
+</div>
+<p><b>What it is.</b> The exchange’s end-of-day file for the whole market (or a group): OHLC, volume, turnover, trades, <b>delivery quantity and delivery %</b>. Flags sudden increases in delivery % vs its own average (accumulation/distribution by “strong hands”) and lists scrips near their 52-week/all-time highs and lows.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>High delivery on an up day means buyers took shares home — conviction, not intraday churn. It is a favourite swing-trading filter.</p></div>
+<div><h5>Build specification</h5><ul><li>NSE <code>sec_bhavdata_full_DDMMYYYY.csv</code> (delivery) for the last 20 sessions, cached.</li><li>Delivery spike = today’s deliv % / 20-day avg; volume ratio; price change; 52w proximity from daily history.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Market › Delivery &amp; Bhav</code> — <code>backend/app/nse.py</code>, <code>GET /api/eod/delivery</code>.</div>
+</section>
+
+<section id="f26" class="card feat">
+<h3><span class="n">26</span>Bulk &amp; block deal tracker</h3>
+<div class="tags"><span class="tag cat">Market</span><span class="tag src">Video: “Best stocks to trade using Bulk Deal Tracking”</span></div>
+<div class="gal"><figure><img src="assets/thumbs/nxUYbfsudlI.jpg"><figcaption>Bulk-deal tracking tutorial</figcaption></figure></div>
+<p><b>What it is.</b> Lists the day’s bulk and block deals (client, buy/sell, quantity, price), aggregates net institutional buying per stock, and tracks how each stock traded after the deal (price vs deal price).</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Large informed buyers leave footprints; stocks trading above a big buyer’s price with rising volume often continue.</p></div>
+<div><h5>Build specification</h5><ul><li>NSE <code>bulk.csv</code> and <code>block.csv</code>, archived daily; join with live/EOD price → % from deal price; filters by client, side, value.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Market › Bulk &amp; Block deals</code> — <code>GET /api/eod/deals</code>.</div>
+</section>
+
+<!-- ======================= E ======================= -->
+<h2>E · Strategy &amp; automation</h2>
+
+<section id="f27" class="card feat">
+<h3><span class="n">27</span>Strategy backtester</h3>
+<div class="tags"><span class="tag cat">Strategy</span><span class="tag src">All products (Strategy Testing)</span><span class="tag src">Spider Algo: “100+ days intraday backtest”</span></div>
+<div class="gal">
+ <figure><img src="assets/products/IRIS-PLUS24.png"><figcaption>Strategy testing</figcaption></figure>
+ <figure><img src="assets/algo/Strategy.jpg"><figcaption>Strategy results docked by the chart</figcaption></figure>
+ <figure><img src="assets/frames/47vDPi8vUBw_456.jpg"><figcaption>A documented algo: strike choice, targets, trailing SL, day loss, capital</figcaption></figure>
+</div>
+<p><b>What it is.</b> Simulates a rule-based strategy (entry/exit conditions from the query builder, plus stops/targets) on history for one symbol or a basket, intraday or positional, and reports profitability and risk.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>“Never risk real money on unproven ideas”: the backtest shows win rate, drawdown and expectancy before going live, and lets parameters be compared.</p></div>
+<div><h5>Build specification</h5><ul><li>Bars from local NSE data (daily since 1995, 5-minute since 2011) or Upstox historical; next-bar-open fills; costs and slippage.</li><li>Rules: long/short, entry/exit conditions, SL %, target %, trailing %, time exit, max holding bars.</li><li>Metrics: trades, win %, profit factor, expectancy, max DD, CAGR, Sharpe; equity curve; trade list; per-symbol table.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Strategy › Backtester</code> — <code>backend/app/backtest.py</code>, <code>POST /api/backtest</code>.</div>
+</section>
+
+<section id="f28" class="card feat">
+<h3><span class="n">28</span>No-code algo builder, auto-execution &amp; live signal tracker</h3>
+<div class="tags"><span class="tag cat">Automation</span><span class="tag src">Spider Algo</span><span class="tag src">Videos: “Magic of Spider Algo”, “New features in Spider Algo”, “Power of algo trading system”, CEO talk</span></div>
+<div class="gal">
+ <figure><img src="assets/algo/pc1.webp"><figcaption>Rule-based strategy engine</figcaption></figure>
+ <figure><img src="assets/algo/pc4.webp"><figcaption>Configure your algo: scrip, segment, conditions, filters</figcaption></figure>
+ <figure><img src="assets/algo/pc.webp"><figcaption>Live algo signal tracker: BUY, TGT1/TGT2, SL rows with time</figcaption></figure>
+ <figure><img src="assets/frames/rUYrbMmKepA_425.jpg"><figcaption>Cash algo running beside the chart</figcaption></figure>
+ <figure><img src="assets/frames/pVKfzn2c7_I_280.jpg"><figcaption>Day-wise P&amp;L performance report</figcaption></figure>
+</div>
+<p><b>What it is.</b> Build a strategy from conditions (indicators, price levels, previous-day levels, time filters, market-bias filter like “Nifty above previous high”), pick the instruments (stocks, index futures, index options with ATM/ITM/OTM strike rule), segment (cash, futures, option buy, option sell), quantity and risk settings — then switch it on. The engine watches the market, fires entries the moment conditions hold, manages exits (see #29), and logs every signal in a <b>Live Algo Signal Tracker</b>. Algos can be paused/stopped anytime; “Local test” runs them as paper trades; a monthly <b>performance report</b> gives day-wise P&amp;L, trades and max funds used.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Removes reaction time and emotion: the video shows nine trades firing within seconds at 11:45 and profits booked in under a minute — impossible by hand. Discipline is enforced by the machine.</p></div>
+<div><h5>Build specification</h5><ul><li>Strategy JSON: universe, timeframe, entry rule (query engine), side, instrument mode (equity / future / CE-PE ATM±n), qty or lots, risk block (#29), schedule.</li><li>Engine ticks every poll: evaluates on the last closed bar; paper broker fills at LTP (+ slippage); positions, MTM, realized P&amp;L; optional Upstox order adapter (off by default).</li><li>Signal tracker table, positions table, P&amp;L report per day/strategy; start/pause/stop; square-off all.</li><li>Built-in template strategies (momentum, Supertrend+VWAP, ORB, EMA crossover, RSI reversal).</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Strategy › Algo Builder</code> and <code>Algo Monitor</code> — <code>backend/app/algo.py</code>, <code>/api/algo/*</code>.</div>
+</section>
+
+<section id="f29" class="card feat">
+<h3><span class="n">29</span>Risk &amp; exit engine — multi-target, multi-stop, trailing, kill switch</h3>
+<div class="tags"><span class="tag cat">Automation</span><span class="tag src">Spider Algo “Automated Risk Management Engine”</span><span class="tag src">Video: “New features in Spider Algo” (4 targets / 4 SL)</span></div>
+<div class="gal">
+ <figure><img src="assets/algo/pc3.webp"><figcaption>Automated Risk Management Engine: 1st–4th target and stop-loss (rate % and qty), entry window, exit-all time, segment settings</figcaption></figure>
+ <figure><img src="assets/frames/pVKfzn2c7_I_25.jpg"><figcaption>Signal settings with targets/SL in the live product</figcaption></figure>
+ <figure><img src="assets/frames/47vDPi8vUBw_736.jpg"><figcaption>Stock option algo: 4 targets booking lots at 16/24/32/40 %, trail SL on 3 indicators</figcaption></figure>
+</div>
+<p><b>What it is.</b> Exit rules attached to every algo position: up to <b>4 targets and 4 stop-losses</b>, each with a rate (% or points) and the quantity (%) to close there; <b>trailing stop</b> by % or by indicator (exit when the first of N indicators turns negative); <b>entry window</b> (allow entries from 09:15) and <b>exit-all time</b> (15:25); <b>max loss per trade</b>, <b>day-loss limit</b> (kill switch squares everything off and stops new entries), <b>day-profit lock</b>, max trades per day, and per-segment default settings.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Most retail losses are risk failures, not entry failures. Staged profit-booking keeps a runner for the big day (options doubling) while locking gains; the kill switch caps the worst day.</p></div>
+<div><h5>Build specification</h5><ul><li>Per-position state machine: remaining qty, hit targets, current SL (moves to cost after T1 if enabled), trailing anchor.</li><li>Evaluated on every price update; every partial exit logged as a signal row (“TGT1 SELL 2 @ 33.35”).</li><li>Account-level guard: realized + MTM vs limits → square-off + algo halt.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> risk block in <code>Algo Builder</code>, enforced in <code>backend/app/risk.py</code>.</div>
+</section>
+
+<section id="f30" class="card feat">
+<h3><span class="n">30</span>Option pair algos (net-premium &amp; delta-neutral) and basket execution</h3>
+<div class="tags"><span class="tag cat">Automation</span><span class="tag src">Spider Algo (CEO talk: option pairs, easy options, basket orders)</span></div>
+<div class="gal">
+ <figure><img src="assets/thumbs/phXgbnIsnrg.jpg"><figcaption>Introducing Spider Algo — option pairs, baskets, rapid fire, quick trade</figcaption></figure>
+ <figure><img src="assets/thumbs/V45jJsAgF5I.jpg"><figcaption>Options-buying algo results</figcaption></figure>
+</div>
+<p><b>What it is.</b> Option-structure algos that watch a multi-leg <i>pair/basket</i> as one instrument: <b>net-premium algo</b> (e.g. a straddle: enter when combined premium reaches ₹X, exit at take-profit ₹Y or stop ₹Z) and <b>delta-neutral algo</b> (enter when the pair’s net delta is within a band, exit or adjust when |delta| exceeds a limit). <b>Basket orders</b> place and later exit all legs with one click, solving the “search the net position and exit each leg manually” problem.</p>
+<div class="cols"><div><h5>Why it’s useful</h5><p>Option sellers manage structures, not legs; watching the combined premium and delta is the only sensible way to run straddles/strangles with discipline.</p></div>
+<div><h5>Build specification</h5><ul><li>Legs defined relative to ATM (CE/PE, ±n strikes, lots, buy/sell, expiry).</li><li>Live combined premium and net delta from the option chain (Upstox Greeks); entry/exit rules; paper fills per leg; basket P&amp;L; one-click exit.</li></ul></div></div>
+<div class="impl"><b>Portal:</b> <code>Strategy › Option Algos</code> — <code>backend/app/optionalgo.py</code>, <code>/api/optalgo/*</code>.</div>
+</section>
+
+<section id="review">
+<h2>Review &amp; gap analysis</h2>
+<div class="card">
+<h5>Review of this list</h5>
+<ul>
+<li><b>Coverage.</b> Every distinct feature card across the six products (27 unique cards) was mapped: 24 of them are inside the 30 above (merged where Spider repeats the same idea — e.g. Bhav copy + Delivery, Expiry report + Futures premium, Report Designer inside Technical Query, Boring candles inside Candlestick + Supply/Demand). The remaining cards were excluded as routine: <i>Customizable look &amp; feel, Market Tools (manual retracement drawing), Portfolio Manager</i> (a P&amp;L view is kept inside the Algo Monitor).</li>
+<li><b>Video-only features</b> added because they are distinctive and demonstrated in tutorials: Delta Dash, Market/Tick Query variables, Action Replay, Opening Range study, Numerical Analysis, Bulk-deal tracking, PCR/premium analysis, Spider Algo internals (4 targets/4 SL, indicator trailing, day loss, signal tracker, performance report, option pairs, baskets).</li>
+<li><b>Single engine, many features.</b> Technical Query, Delta Dash, backtester and algo builder share one indicator library and condition evaluator; Market Query, Tick Query and Action Replay share one formula parser. This keeps results consistent between scanning, testing and live trading — the same thing Spider sells as “scan → test → automate in one platform”.</li>
+<li><b>Data feasibility (checked).</b> Upstox: live quotes (500 keys/request), option chain with Greeks and PCR, v3 historical candles (1-min since 2022, daily with OI), instrument master (≈ 220 F&amp;O underlyings, 669 futures). NSE archives: <code>sec_bhavdata_full</code> (delivery %), <code>bulk.csv</code>, <code>block.csv</code> — all returned 200 on 10 Dec 2026. Local: <code>D:/NSE Data</code> daily bars since 1995 and 5-minute bars since 2011 for the Nifty 50 stocks and minute bars for ~50 indices.</li>
+</ul>
+<h5>Known gaps / decisions</h5>
+<table>
+<tr><th>Topic</th><th>Spider</th><th>Our build</th></tr>
+<tr><td>Tick data</td><td>Licensed tick-by-tick NSE feed</td><td>Upstox full-quote snapshots every ~2 s (Δ volume per snapshot); the WebSocket feed can replace the poller later without changing the scanners.</td></tr>
+<tr><td>Delta Dash checks</td><td>Proprietary list (only bucket names and some indicators shown)</td><td>100 checks across the same 8 buckets built from public indicators named in the webinar (VIDYA, Elder impulse, fractals, Hull/Rainbow MA, Ichimoku, Vortex, SAR, NR4/NR7, VWAP, MFI, OBV…).</td></tr>
+<tr><td>Live orders</td><td>55+ broker APIs</td><td>Paper execution by default; Upstox order adapter present but disabled (needs a trading-enabled token and explicit opt-in).</td></tr>
+<tr><td>Index weights</td><td>Exchange free-float data</td><td>Editable weights table seeded with approximate Nifty 50 weights.</td></tr>
+<tr><td>BSE / MCX</td><td>Supported in ACE</td><td>NSE cash, F&amp;O and indices only (the Upstox master also carries MCX if needed later).</td></tr>
+</table>
+</div>
+</section>
+</main>
+</div>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+const vids = [
+["7jJQkm9h7mE","Biggest single day profit of 10 lakh — algo strategy"],["WQqqdQuT4ic","How to catch the bottom of any stock"],["loLmTh5mZA0","Sharing my algo strategy & results — live trade"],["Sj_sEjFknbY","Equity trading powerful strategy (Hindi)"],["-6l6Wjjn4SU","Algo trading strategy for everyone — live PnL"],["y2jKB_IxSjs","Algo trading karte kaise hain?"],["LP1rXMZh3SU","Identify a stock with 5–10% upside within a week"],["Kz3rWs_36sg","My algo trading setup for reliable returns"],["WtiBWxCkZw8","Catch sudden rise or fall in Nifty / Bank Nifty"],["V45jJsAgF5I","1.36L with 1 lot — options buying algo"],["oM5JjBT4BaU","50K today with a simple algo — Spider Algo"],["5d7rRy4gsic","The magic of Spider Algo"],["47vDPi8vUBw","Sharing my algo strategy — new features in Spider Algo"],["F6hJG-I5EdU","Algo strategy with live results"],["1Ho5PuzMDXQ","First trade of the day in the morning"],["GLb7X5DwGp8","Still not seeing results? This strategy might help"],["HPC3M0jYwX4","Trading the initial hour 9:15–10:30"],["I2LIE56-Ss4","Why Spider Software — algo trading software"],["BS2HaVe6sGM","Open interest is the key — OI ki Paathshala"],["6txjRxyrMgQ","Identify market sentiment using open interest"],["rUYrbMmKepA","Most powerful algo trading software — Spider Algo"],["KhgOaIh-G4o","Delta Dash strategy with PCR & open interest"],["m-Uhx4nDiOg","Delta Dash — key indicators (webinar)"],["XlYHlyIWXWk","Sharing my algo strategy for free"],["eSRpeRmYh7Q","DeltaDash — AI analysis tool"],["lQbTszfLeg4","How to identify breakouts using Spider Software"],["phXgbnIsnrg","Introducing Spider Algo — CEO Devesh Negandhi"],["aVWjf7XQP5A","Jackpot setup of swing trading — demo"],["cAzqALMLOCU","31000 last week with a simple algo"],["5z5sDsNrQGs","Correct way of using OI for options"],["Mk53T7sb8Us","Day trading made simple — sector analysis"],["h5Ax4D5L1_s","Algo strategy — 1 year live results"],["ghmIMCsfRA0","Numerical analysis trading strategy"],["lHqxw1T32qI","How to design an effective trading strategy"],["rbs_EDN8M4Q","The secret indicator — opening range"],["rwVR8HNQ8CM","Multiple stocks breakout using multiple indicators"],["uZ131T_zEyM","Magical reversal strategy"],["RzGBUnWuVMg","Trend reversal using harmonic patterns"],["pVKfzn2c7_I","The power of algo trading system — free demo"],["SdpPZubjGSs","Intraday setup for momentum trading"],["g66p9VSOe34","Swing trading strategy for intraday & positional"],["okSy1eHcUBo","Automatic trading is the future"],["2mYdKzyhd5I","Identify the reversal trend — low risk high reward"],["7FtTGQu-d2o","Pick momentum stocks for intraday"],["ukKF2sVPZFU","Intraday momentum stocks using price action"],["peT5cmdVguI","Advance swing moves using harmonic & chart pattern scanner"],["snXW4L0VfnI","The algo strategy you cannot miss"],["2_rkYt-WFsQ","Pro option setup for pro traders"],["nxUYbfsudlI","Breakouts with Tick Query & Market Query / bulk deals"],["NnqvAghpWlk","Williams %R for better intraday trades"]];
+document.getElementById('vidgrid').innerHTML = vids.map(([id,t])=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><img src="assets/thumbs/${id}.jpg" alt=""><div>${t}</div></a>`).join('');
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gal img').forEach(i=>i.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+</script>
+</body>
+</html>
